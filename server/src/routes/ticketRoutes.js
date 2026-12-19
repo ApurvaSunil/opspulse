@@ -6,6 +6,7 @@ const {
   createTicket,
   getTickets,
   getTicketById,
+  updateTicketStatus,
 } = require('../controllers/ticketController');
 
 const router = express.Router();
@@ -49,5 +50,15 @@ router.get(
   getTicketById
 );
 
-
+router.patch(
+  '/:id/status',
+  authorize('agent'),
+  [
+    param('id').isMongoId().withMessage('Invalid ticket id'),
+    body('status').isIn(STATUSES).withMessage(`Status must be one of: ${STATUSES.join(', ')}`),
+    body('resolutionNotes').optional().isString().withMessage('Resolution notes must be text'),
+    validateRequest,
+  ],
+  updateTicketStatus
+);
 module.exports = router;

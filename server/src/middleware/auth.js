@@ -11,10 +11,10 @@ const protect = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     req.user = { id: decoded.id, role: decoded.role };
     next();
-  } catch (error) {
-    res.status(401).json({ message: 'Not authorized, invalid or expired token' });
-  }
-
+ } catch (error) {
+  console.log('JWT ERROR:', error.name, '-', error.message);
+  res.status(401).json({ message: 'Not authorized, invalid or expired token' });
+}
 };
 
 const authorize = (...roles) => (req, res, next) => {
