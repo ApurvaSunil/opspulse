@@ -138,13 +138,9 @@ npm test
 | Employee opens another employee's ticket | 403 |
 | Valid transitions `open → in_progress → resolved` | 200, with 3 audit entries |
 
-## Screenshots
+## Demo
 
-![Login](docs/screenshots/login.png)
-![Ticket list](docs/screenshots/tickets.png)
-![Ticket detail and timeline](docs/screenshots/detail.png)
-![API validation](docs/screenshots/api-validation.png)
-![Tests passing](docs/screenshots/tests.png)
+Watch the demo video: [OpsPulse walkthrough](https://drive.google.com/drive/folders/1UBdbvTY5u1ko3RZFU3rR1exKPIZzYaLS?usp=sharing)
 
 ## AI development experience (Code0)
 
