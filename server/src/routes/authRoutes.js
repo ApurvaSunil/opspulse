@@ -1,18 +1,9 @@
 const express = require('express');
-const { body, validationResult } = require('express-validator');
+const { body } = require('express-validator');
 const { register, login } = require('../controllers/authController');
+const validateRequest = require('../middleware/validate');
 
 const router = express.Router();
-
-const validateRequest = (req, res, next) => {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      errors: errors.array().map(({ msg, path }) => ({ field: path, message: msg })),
-    });
-  }
-  next();
-};
 
 const emailValidation = body('email')
   .isEmail()
